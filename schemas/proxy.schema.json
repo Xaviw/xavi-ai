@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Xaviw/xavi-ai/main/schemas/proxy.schema.json",
+  "title": "xavi-ai proxy config",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^(\\$schema|[A-Za-z0-9_-]+)$"
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^(?!\\$schema$)[A-Za-z0-9_-]+$": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_url", "api_key"],
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

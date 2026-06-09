@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Xaviw/xavi-ai/main/schemas/mcp.schema.json",
+  "title": "xavi-ai MCP config",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^(\\$schema|[A-Za-z0-9_-]+)$"
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "customValue": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/customValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/customValue"
+          }
+        }
+      ]
+    }
+  },
+  "patternProperties": {
+    "^(?!\\$schema$)[A-Za-z0-9_-]+$": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/customValue"
+          },
+          "required": ["type", "command"],
+          "properties": {
+            "type": {
+              "const": "stdio"
+            },
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/customValue"
+          },
+          "required": ["type", "url"],
+          "properties": {
+            "type": {
+              "enum": ["http", "streamable-http"]
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/customValue"
+          },
+          "required": ["type", "url"],
+          "properties": {
+            "type": {
+              "const": "sse"
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}
